@@ -18,6 +18,15 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(libwebp)
 
+set(SDL_STATIC ON)
+FetchContent_Declare(
+    SDL
+    GIT_REPOSITORY https://github.com/libsdl-org/SDL
+    GIT_TAG release-3.4.2
+)
+
+FetchContent_MakeAvailable(SDL)
+
 # -------------------------
 # stb
 # -------------------------
@@ -46,11 +55,11 @@ add_executable(webp_converter
     src/main.cpp
 
     src/cli/cli-app.cpp
-    src/gui/gui-app.cpp
+    src/gui/sdl-app.cpp
 
     src/core/image-converter.cpp
 
-    src/util/file-util.cpp
+    src/util/file.cpp
 )
 
 target_include_directories(webp_converter
@@ -62,4 +71,5 @@ PRIVATE
 target_link_libraries(webp_converter
 PRIVATE
     webp
+    SDL3::SDL3-static
 )

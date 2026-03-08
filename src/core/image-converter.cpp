@@ -1,6 +1,6 @@
-#include <filesystem>
 #include <wp2nc/core/image-converter.hpp>
 
+// wp2nc
 #include <wp2nc/owned-slice.hpp>
 
 #include <webp/decode.h>
@@ -8,13 +8,15 @@
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 #include <stb_image_write.h>
 
+// Std
 #include <cstdint>
+#include <filesystem>
 #include <optional>
 
 namespace wp2nc {
 
 std::optional<OwnedSlice<uint8_t>>
-ImageConverter::ConvertWebPToPNG(std::span<const std::byte> input) {
+ImageConverter::ConvertWebPToPNGMemory(std::span<const std::byte> input) {
   auto data = input;
 
   int w = 0;
@@ -33,6 +35,26 @@ ImageConverter::ConvertWebPToPNG(std::span<const std::byte> input) {
   WebPFree(img);
 
   return OwnedSlice(ptr, static_cast<size_t>(len));
+}
+
+void ImageConverter::ConvertWebPToPNG(std::span<const std::byte> input,
+                                      const std::filesystem::path &path) {
+  auto data = input;
+
+  int w = 0;
+  int h = 0;
+
+  uint8_t *img = WebPDecodeRGBA(reinterpret_cast<const uint8_t *>(data.data()),
+                                data.size(), &w, &h);
+
+  if (!img) {
+    return;
+  }
+
+  auto out = path.generic_string();
+  stbi_write_png(out.c_str(), w, h, 4, img, w * 4);
+
+  WebPFree(img);
 }
 
 void ImageConverter::ConvertWebPToJPG(std::span<const std::byte> input,

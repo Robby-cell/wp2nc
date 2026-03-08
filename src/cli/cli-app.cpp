@@ -1,7 +1,10 @@
 #include <wp2nc/cli/cli-app.hpp>
+
+// wp2nc
 #include <wp2nc/core/image-converter.hpp>
 #include <wp2nc/file.hpp>
 
+// Std
 #include <filesystem>
 #include <iostream>
 
@@ -19,14 +22,10 @@ int CLIApp::Run(int argc, char **argv) {
 
   if (output.ends_with(".png")) {
     auto in_content = ReadFile(input);
-    auto out = ImageConverter::ConvertWebPToPNG(
+    ImageConverter::ConvertWebPToPNG(
         {reinterpret_cast<const std::byte *>(in_content.data()),
-         in_content.size()});
-
-    auto size = out->size();
-    auto ptr = out->Release();
-
-    WriteFile(output, reinterpret_cast<const char *>(ptr), size);
+         in_content.size()},
+        output);
   } else if (output.ends_with(".jpg") || output.ends_with(".jpeg")) {
     auto in_content = ReadFile(input);
     ImageConverter::ConvertWebPToJPG(

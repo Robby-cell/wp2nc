@@ -2,7 +2,7 @@
 
 namespace wp2nc {
 
-class GUIApp {
+class SDLApp {
 public:
   int Run();
 };
