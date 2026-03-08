@@ -1,0 +1,82 @@
+# ==========================================
+# Build Artifacts
+# ==========================================
+build/
+bin/
+lib/
+out/
+[Bb]in/
+[Oo]bj/
+
+# ==========================================
+# CMake & Compilation
+# ==========================================
+# Ignore CMake generated files
+CMakeFiles/
+CMakeCache.txt
+CMakeScripts/
+cmake_install.cmake
+Makefile
+install_manifest.txt
+compile_commands.json
+
+# Ignore FetchContent dependencies (important for this project)
+# We track the code, not the third-party downloads
+_deps/
+
+# Track the project-wide presets, but ignore local user overrides
+CMakeUserPresets.json
+
+# ==========================================
+# IDEs and Editors
+# ==========================================
+# Visual Studio
+.vs/
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.suo
+*.db
+*.opendb
+
+# VS Code
+.vscode/*
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# CLion / IntelliJ
+.idea/
+cmake-build-*/
+
+# Xcode
+DerivedData/
+*.xcodeproj/
+
+# ==========================================
+# Static Analysis & Documentation
+# ==========================================
+# Doxygen output (standard production documentation location)
+docs/html/
+docs/latex/
+docs/xml/
+doxygen_objdb_*.tmp
+
+# Clang tools logs
+.clang-tidy-log
+
+# ==========================================
+# OS Specific
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==========================================
+# Python (if used for build scripts/automation)
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
